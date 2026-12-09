@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhitha Swamy Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a network engineer, with experience, skills, cloud and security projects, certifications and contact details. The top band draws the career as a network route map, with stations joined by a line and a packet travelling along it. Deep green and white with lime and coral accents, like a transit map or a traceroute.">
+<meta name="description" content="Likhitha Swamy: AWS-certified network engineer in Bengaluru working across networking, network security and cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal website for recruiters: confident, clean, specific
+   IDEA   a network route map: her career as a traceroute, each job a hop on the line
+   PICTURE full-width route diagram in the green hero, stations labelled, a packet travelling the path
+   COLOUR transit green #00463c ground for hero and contact, white page, lime-white #e6f5c8, coral #ff6f59 accent
+   TYPE   Inter Tight 800 display + Inter text
+   LAYOUT name and pitch across the top, route beneath at full width; below, ruled two-column sections; phone stacks and the route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0f1f1b,#e6eee9);--mut:light-dark(#4b5c56,#a3b4ac);--line:light-dark(#dbe4df,#1d2e27);--soft:light-dark(#eef6ea,#0f231b);--green:light-dark(#00463c,#0a2c24);--lime:#e6f5c8;--coral:#ff6f59;--link:light-dark(#00695a,#9fe0c4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--link)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid rgba(230,245,200,.15)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .brand{font:800 18px "Inter Tight",sans-serif;color:#fff;text-decoration:none;flex:none}
+nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;color:var(--lime);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(230,245,200,.12);color:#fff}
+.hero{background:var(--green);color:#fff;padding-bottom:28px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(48px,8vw,104px);font-weight:800;color:#fff}
+.hero .role{font:700 clamp(20px,2.2vw,26px)/1.25 "Inter Tight",sans-serif;color:var(--lime);margin:14px 0 0}
+.hero p.pitch{font-size:17px;color:rgba(255,255,255,.88);margin:0 0 20px;max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px;border:2px solid var(--lime);color:var(--lime);background:transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--lime);color:#00463c}
+.btn:hover{background:#fff;border-color:#fff;color:#00463c}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fig{position:relative;height:300px;margin-top:clamp(20px,3vw,40px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Inter,sans-serif}
+.cap{color:rgba(230,245,200,.8);font-size:14px;margin:6px 0 0}
+section h2{font-size:clamp(32px,4vw,48px)}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 56px;border-top:1px solid var(--line)}
+.sec>header p{color:var(--mut);margin:12px 0 0;font-size:16px}
+.about p{margin:0 0 16px;font-size:17px;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:24px}
+.facts div{background:var(--soft);border-radius:14px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(28px,3vw,36px)/1.05 "Inter Tight",sans-serif;color:var(--ink)}
+.facts span{color:var(--mut);font-size:14px}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.job:last-child{border:0;margin:0;padding:0}
+.job h3{font-size:24px}
+.job .org{font-weight:600;margin-top:6px}
+.job .when{color:var(--mut);font-size:14px;white-space:nowrap}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:8px}
+.skills{width:100%;border-collapse:collapse}
+.skills th{text-align:left;vertical-align:top;font:700 17px "Inter Tight",sans-serif;padding:16px 24px 16px 0;width:12em;border-bottom:1px solid var(--line)}
+.skills td{padding:12px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card.feat{grid-column:1/-1;background:var(--green);color:#fff;border-color:transparent}
+.card.feat .chip{background:rgba(230,245,200,.14);color:var(--lime)}
+.card.feat a{color:var(--lime)}
+.card h3{font-size:22px}
+.card.feat h3{font-size:clamp(24px,3vw,32px)}
+.card p{margin:0}
+.card .go{display:flex;flex-wrap:wrap;gap:20px;margin-top:auto;font-weight:600}
+.card .go a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.card .go a:hover{text-decoration:underline}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--coral);color:#2a0d07;border-radius:999px;padding:3px 10px}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:0}
+.row b{font:700 19px/1.3 "Inter Tight",sans-serif}
+.row div span{display:block;color:var(--mut);font-size:15px}
+.row em{font-style:normal;font-size:14px;color:var(--mut);white-space:nowrap;align-self:start;padding-top:3px}
+.row em.prog{color:#2a0d07;background:var(--coral);border-radius:999px;padding:2px 10px;font-weight:600}
+.contact{background:var(--green);color:#fff}
+.contact .sec{border:0}
+.contact h2{color:#fff}
+.contact header p{color:rgba(255,255,255,.82)}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cbox{background:rgba(230,245,200,.08);border:1px solid rgba(230,245,200,.18);border-radius:16px;padding:18px 20px}
+.cbox small{display:block;color:var(--lime);font-size:13px;margin-bottom:4px}
+.cbox a,.cbox span{color:#fff;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.cbox .copy{margin-top:10px;min-height:40px;padding:0 16px;font-size:14px}
+footer{background:var(--green);color:rgba(230,245,200,.75);font-size:14px;border-top:1px solid rgba(230,245,200,.15)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){.hero .top,.sec{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.proj,.clist{grid-template-columns:minmax(0,1fr)}.skills th,.skills td{display:block;width:auto;border:0;padding:0}.skills th{padding-top:16px;margin-bottom:8px}.skills tr{display:block;border-bottom:1px solid var(--line);padding-bottom:16px}nav .brand{display:none}nav .links{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<nav><div class="wrap">
+  <a class="brand" href="#top">Likhitha Swamy</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Likhitha Swamy</h1>
+        <p class="role">Network engineer working across networking, network security and AWS</p>
+      </div>
+      <div>
+        <p class="pitch">AWS-certified network engineer with over a year of hands-on network operations experience, working across networking, security and cloud.</p>
+        <div class="btns">
+          <a class="btn main" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="Career route: Atria Institute of Technology 2021, L&T Technology Services 2023, IEEE Atria SBC 2024, AT&T 2025, AWS Certified Solutions Architect, CompTIA Security+ in progress"><svg id="route"></svg></div>
+    <p class="cap">My route so far, hop by hop. The dashed hop is in progress.</p>
+  </div>
+</header>
+
+<main>
+<section id="about" class="band"><div class="wrap sec">
+  <header><h2>About me</h2><p>Based in Bengaluru, India.</p></header>
+  <div class="about">
+    <p>I'm a network engineer based in Bengaluru, India, with a Bachelor of Engineering in Electronics &amp; Communication (2025) and over a year of hands-on experience in network operations: network troubleshooting, LAN/WAN debugging, service monitoring and incident resolution in a multi-vendor production environment.</p>
+    <p>I'm strong in TCP/IP fundamentals, network configuration, firewall rules and security scanning with Nmap and Wireshark, and I build on AWS with EC2, VPC, S3, IAM and CloudWatch. I'm used to documenting issues, coordinating with IT, vendor and engineering teams, and meeting SLA targets.</p>
+    <div class="facts">
+      <div><b>99%+</b><span>SLA/SLO compliance at AT&amp;T</span></div>
+      <div><b>~20%</b><span>faster average incident resolution</span></div>
+      <div><b>~15%</b><span>shorter escalation-to-resolution time</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap sec">
+  <header><h2>Experience</h2><p>Production network support and applied AI.</p></header>
+  <div>
+    <article class="job">
+      <div><h3>Network Engineer</h3><div class="org">AT&amp;T, Bengaluru</div><div class="when">Sep 2025 – Aug 2026</div></div>
+      <ul>
+        <li>Provided L1/L2 production support in a service-assurance environment, debugging TCP/IP, DHCP, DNS and L2/L3 connectivity issues across multi-vendor network infrastructure.</li>
+        <li>Monitored network health using utilization metrics and interface/error data to find causes of service-impacting issues, improving average incident resolution time by ~20%.</li>
+        <li>Maintained LAN/WAN availability and handled service requests while sustaining 99%+ SLA/SLO compliance; documented root causes and resolutions in ServiceNow.</li>
+        <li>Coordinated with vendors, internal IT and engineering teams on escalations, mitigation and service restoration, reducing escalation-to-resolution time by ~15%.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>AI Intern</h3><div class="org">L&amp;T Technology Services, Bengaluru</div><div class="when">Oct 2023 – Dec 2023</div></div>
+      <ul>
+        <li>Built Python scripts using OpenCV and Hugging Face to detect parking signs and slot lines for a parking slot detection system; handled data annotation and preprocessing.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="skills" class="band"><div class="wrap sec">
+  <header><h2>Technical skills</h2><p>From the wire to the cloud.</p></header>
+  <table class="skills"><tbody id="skills-body"></tbody></table>
+</div></section>
+
+<section id="projects" class="band"><div class="wrap sec">
+  <header><h2>Projects</h2><p>Cloud security, automation and network design.</p></header>
+  <div class="proj" id="proj"></div>
+</div></section>
+
+<section id="education" class="band"><div class="wrap sec">
+  <header><h2>Education &amp; certifications</h2></header>
+  <div class="rows">
+    <div class="row"><div><b>Bachelor of Engineering, Electronics &amp; Communication</b><span>Atria Institute of Technology, Bengaluru</span></div><em>2021 – 2025</em></div>
+    <div class="row"><div><b>AWS Certified Solutions Architect</b><span>Amazon Web Services</span></div><em>Certified</em></div>
+    <div class="row"><div><b>CompTIA Security+</b><span>CompTIA</span></div><em class="prog">In progress</em></div>
+    <div class="row"><div><b>Patent published</b><span>AI-Controlled Touchless Water Dispenser (Application No. 202441077657 A)</span></div><em>Patent</em></div>
+    <div class="row"><div><b>Secretary, IEEE Atria SBC</b><span>Student branch leadership</span></div><em>2024 – 2025</em></div>
+  </div>
+</div></section>
+</main>
+
+<section id="contact" class="band contact"><div class="wrap sec">
+  <header><h2>Get in touch</h2><p>Open to conversations about network, security and cloud roles.</p></header>
+  <div class="clist">
+    <div class="cbox"><small>Email</small><a href="mailto:likhithaswamyls@gmail.com">likhithaswamyls@gmail.com</a><br><button class="btn copy" id="copy" type="button">Copy email</button></div>
+    <div class="cbox"><small>LinkedIn</small><a href="https://www.linkedin.com/in/likhitha-swamy-10a263264" target="_blank" rel="noopener">likhitha-swamy</a></div>
+    <div class="cbox"><small>GitHub</small><a href="https://github.com/likhitha0208" target="_blank" rel="noopener">github.com/likhitha0208</a></div>
+    <div class="cbox"><small>Location</small><span>Bengaluru, India</span></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:20px"><div class="wrap">
+  <span>© <span id="year">2026</span> Likhitha Swamy, Bengaluru, India</span>
+  <a href="#top" style="color:var(--lime)">Back to top</a>
+</div></footer>
+
+<script>
+{
+const SKILLS = {
+  "Networking": ["TCP/IP", "LAN", "WAN", "DNS", "DHCP", "HTTP/HTTPS", "TLS", "OSPF", "Routing & Switching", "Network Configuration", "Network Troubleshooting", "Network Debugging"],
+  "Network security": ["Nmap", "Wireshark", "Security Scanning", "Vulnerability Management", "AWS Security Groups", "Network ACLs", "IAM", "Access Controls", "Infrastructure Hardening"],
+  "Cloud (AWS)": ["EC2", "VPC", "S3", "IAM", "CloudWatch"],
+  "Automation": ["Python", "Bash", "Git", "GitHub Actions", "CI/CD"],
+  "Systems & tools": ["Linux (Ubuntu, RHEL)", "Cisco IOS", "Cisco Packet Tracer", "ServiceNow", "Splunk"],
+  "Process": ["Incident Management", "Service Request Management", "Root Cause Analysis", "Technical Documentation", "SLA/SLO Compliance"]
+};
+
+/* To add a project, copy one entry. "link" (GitHub) and "demo" are optional. */
+const PROJECTS = [
+  { title: "NimbusScan: AWS Cloud Security Scanner & Dashboard",
+    description: "Built a read-only AWS security scanner in Python and boto3 that runs seven checks (VPC and security groups, network ACLs, IAM, S3, CloudTrail, GuardDuty and AWS Config), ranks every finding by severity with a recommended fix, and shows the results in a locked-down local dashboard with CSV/JSON export. Services that are not enabled are reported as not evaluated instead of clean, and only Describe, List and Get API calls are used.",
+    tech: ["Python", "boto3", "AWS VPC", "IAM", "S3", "CloudTrail", "GuardDuty", "AWS Config", "JavaScript", "GitHub Pages"],
+    link: "https://github.com/likhitha0208/nimbusScan",
+    demo: "https://likhitha0208.github.io/nimbusScan/demo/" },
+  { title: "Cloud Security Compliance Scanner & CI/CD Pipeline",
+    description: "Built a Python tool that audits AWS VPC Security Groups and Network ACLs against defined compliance baselines, and automated it through a GitHub Actions pipeline with reports stored in S3.",
+    tech: ["AWS VPC", "IAM", "S3", "CloudWatch", "Python", "GitHub Actions", "Linux"] },
+  { title: "Linux EC2 Provisioning & Infrastructure Hardening",
+    description: "Deployed and secured an AWS EC2 Linux server with least-privilege IAM and Security Groups; automated uptime and network reachability checks with a scheduled Bash script that archives logs to S3.",
+    tech: ["AWS EC2", "S3", "IAM", "Security Groups", "Ubuntu", "Bash", "Git"] },
+  { title: "Enterprise Routing & Switching Topology Design",
+    description: "Designed and simulated a core-and-branch network with redundant WAN links for high availability; configured routing and verified reachability and failover using ping, traceroute and routing table checks.",
+    tech: ["Cisco Packet Tracer", "Cisco IOS", "OSPF"] }
+];
+
+/* Career route drawn in the hero. "wip: true" draws the hop dashed. */
+const HOPS = [
+  { y: "2021", t: "Atria Institute", s: "B.E. Electronics & Comm." },
+  { y: "2023", t: "L&T Technology Services", s: "AI Intern" },
+  { y: "2024", t: "IEEE Atria SBC", s: "Secretary, patent published" },
+  { y: "2025", t: "AT&T", s: "Network Engineer, L1/L2" },
+  { y: "Cert", t: "AWS Certified", s: "Solutions Architect" },
+  { y: "Next", t: "CompTIA Security+", s: "In progress", wip: true }
+];
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const chips = list => `<div class="chips">${list.map(i => `<span class="chip">${esc(i)}</span>`).join("")}</div>`;
+
+document.getElementById("skills-body").innerHTML = Object.entries(SKILLS)
+  .map(([g, items]) => `<tr><th scope="row">${esc(g)}</th><td>${chips(items)}</td></tr>`).join("");
+
+document.getElementById("proj").innerHTML = PROJECTS.map((p, i) => `<article class="card${i === 0 ? " feat" : ""}">
+  ${i === 0 ? `<span class="tag">Featured project</span>` : ""}
+  <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${chips(p.tech || [])}
+  ${(p.demo || p.link) ? `<div class="go">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo →</a>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub →</a>` : ""}</div>` : ""}
+</article>`).join("");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const copyBtn = document.getElementById("copy");
+copyBtn.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("likhithaswamyls@gmail.com"); copyBtn.textContent = "Copied"; }
+  catch (e) { copyBtn.textContent = "Select the address above to copy"; }
+  setTimeout(() => { copyBtn.textContent = "Copy email"; }, 2200);
+});
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fig = document.getElementById("fig"), s = document.getElementById("route");
+
+function station(x, y, wip) {
+  return `<g transform="translate(${x},${y})">
+    <circle r="19" fill="#00463c" stroke="${wip ? "#e6f5c8" : "#e6f5c8"}" stroke-width="4" ${wip ? 'stroke-dasharray="5 5"' : ""}/>
+    <g stroke="#e6f5c8" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="${wip ? .6 : 1}">
+      <path d="M-8 -3h11m-3-3 3 3-3 3"/><path d="M8 3h-11m3-3-3 3 3 3"/>
+    </g></g>`;
+}
+
+let lastW = 0;
+function draw() {
+  const W = fig.clientWidth;
+  if (!W) return;
+  const n = HOPS.length, vert = W < 720;
+  let out = "", path = "", dash = "";
+  if (vert) {
+    const gap = 86, top = 30, H = top * 2 + gap * (n - 1);
+    fig.style.height = H + "px";
+    const x = 28, ys = HOPS.map((_, i) => top + i * gap);
+    path = `M${x} ${ys[0]} L${x} ${ys[n - 2]}`;
+    dash = `M${x} ${ys[n - 2]} L${x} ${ys[n - 1]}`;
+    HOPS.forEach((h, i) => {
+      out += `<text x="${x + 38}" y="${ys[i] - 3}" fill="#fff" font-size="16" font-weight="700">${esc(h.t)}</text>
+        <text x="${x + 38}" y="${ys[i] + 17}" fill="#e6f5c8" font-size="14">${esc(h.y)}, ${esc(h.s)}</text>`;
+    });
+    out = HOPS.map((h, i) => station(x, ys[i], h.wip)).join("") + out;
+  } else {
+    fig.style.height = "";
+    const H = fig.clientHeight, pad = 26, y = H / 2;
+    const xs = HOPS.map((_, i) => pad + 19 + i * (W - 2 * pad - 38) / (n - 1));
+    path = `M${xs[0]} ${y} L${xs[n - 2]} ${y}`;
+    dash = `M${xs[n - 2]} ${y} L${xs[n - 1]} ${y}`;
+    HOPS.forEach((h, i) => {
+      const up = i % 2 === 1, a = i === 0 ? "start" : i === n - 1 ? "end" : "middle";
+      const ax = i === 0 ? xs[i] - 19 : i === n - 1 ? xs[i] + 19 : xs[i];
+      const ty = up ? y - 62 : y + 50, sy = up ? y - 41 : y + 71, yy = up ? y + 46 : y - 36;
+      out += `<line x1="${xs[i]}" x2="${xs[i]}" y1="${up ? y - 34 : y + 22}" y2="${up ? y - 22 : y + 34}" stroke="#e6f5c8" stroke-opacity=".4" stroke-width="2"/>
+        <text x="${ax}" y="${ty}" text-anchor="${a}" fill="#fff" font-size="16" font-weight="700">${esc(h.t)}</text>
+        <text x="${ax}" y="${sy}" text-anchor="${a}" fill="#e6f5c8" font-size="14">${esc(h.s)}</text>
+        <text x="${ax}" y="${yy}" text-anchor="${a}" fill="#ff8a78" font-size="14" font-weight="600">${esc(h.y)}</text>`;
+    });
+    out = HOPS.map((h, i) => station(xs[i], y, h.wip)).join("") + out;
+  }
+  const packet = reduced ? "" : `<circle r="7" fill="#ff6f59"><animateMotion dur="7s" repeatCount="indefinite" path="${path}"/></circle>
+    <circle r="7" fill="none" stroke="#ff6f59" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="${path}"/><animate attributeName="r" values="7;16" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.4s" repeatCount="indefinite"/></circle>`;
+  s.innerHTML = `<path d="${path}" stroke="#e6f5c8" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="${dash}" stroke="#e6f5c8" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round" fill="none" opacity=".75"/>
+    ${packet}${out}`;
+}
+const ro = new ResizeObserver(() => { const W = fig.clientWidth; if (W !== lastW) { lastW = W; draw(); } });
+ro.observe(fig);
+draw();
+}
+</script>
+</body>
+</html>
