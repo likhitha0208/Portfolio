@@ -303,32 +303,40 @@ const puff = (x, y, k) => {                                             /* one f
   ctx.fill();
 };
 const box = (x, y, w, h, c, r = 0) => { ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); };
-const city = (t, base, small) => {                                      /* daytime: anime rooftop and skyline */
+const city = (t, base, small) => {                                      /* anime rooftop and skyline */
+  const l = light(), c = (day, night) => l ? day : night;
   const tall = x => small ? .8 : x < W * .45 ? .45 : 1;                 /* lower on the left, under the text */
-  [["#c3a6cf", .27, 74, 0], ["#9c7cb4", .19, 96, 3]].forEach(([col, max, step, seed]) => {
+  [[c("#c3a6cf", "#252e63"), .27, 74, 0], [c("#9c7cb4", "#1a214c"), .19, 96, 3]].forEach(([col, max, step, seed]) => {
     for (let i = 0, x = -20; x < W; i++, x += step) {
       const h = H * max * (.45 + ((i + seed) * 37 % 11) / 20) * tall(x), w = step - 8, y = base - h;
       box(x, y, w, h, col, [10, 10, 0, 0]);
       if (i % 3 === 0) box(x + w / 2 - 2, y - 18, 4, 20, col);
       for (let wy = y + 12, r = 0; wy < base - 40; wy += 20, r++)
-        for (let wx = x + 10, c = 0; wx < x + w - 14; wx += 18, c++)
-          box(wx, wy, 8, 10, (i + r * 3 + c * 5) % 7 ? "rgba(255,255,255,.28)" : "#ffe2b8", 2);
+        for (let wx = x + 10, n = 0; wx < x + w - 14; wx += 18, n++)
+          box(wx, wy, 8, 10, (i + r * 3 + n * 5) % (l ? 7 : 3) ? c("rgba(255,255,255,.28)", "rgba(157,180,255,.12)") : c("#ffe2b8", "#ffd479"), 2);
     }
   });
   const top = base - (small ? 44 : 58);
-  box(0, top, W, base - top, "#6b4c86"); box(0, top, W, 7, "#8a68a6");  /* our rooftop */
-  ctx.fillStyle = "#6b4c86";
+  box(0, top, W, base - top, c("#6b4c86", "#0b102e")); box(0, top, W, 7, c("#8a68a6", "#39458a"));  /* our rooftop */
+  ctx.fillStyle = c("#6b4c86", "#39458a");
   for (let x = 12; x < W; x += 34) ctx.fillRect(x, top - 22, 3, 22);    /* railing */
   ctx.fillRect(0, top - 24, W, 4);
   const tx = W * (small ? .06 : .9), ty = top - (small ? 74 : 112), k = small ? .65 : 1;
-  [6, 58].forEach(a => box(tx + a * k, ty + 50 * k, 5 * k, top - ty - 50 * k, "#553a6e"));
-  box(tx, ty, 70 * k, 56 * k, "#7d5a98", 8); box(tx - 4 * k, ty - 8 * k, 78 * k, 12 * k, "#553a6e", 6);  /* water tank */
-  const cx = W * (small ? .76 : .74), cy = top - 24, col = "#35244a";   /* a cat watching the city */
+  [6, 58].forEach(a => box(tx + a * k, ty + 50 * k, 5 * k, top - ty - 50 * k, c("#553a6e", "#0b102e")));
+  box(tx, ty, 70 * k, 56 * k, c("#7d5a98", "#2c3672"), 8); box(tx - 4 * k, ty - 8 * k, 78 * k, 12 * k, c("#553a6e", "#39458a"), 6);  /* water tank */
+  const cx = W * (small ? .76 : .74), cy = top - 24, col = c("#35244a", "#04061a");   /* a cat watching the city */
   ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(cx + 9, cy - 3);
   ctx.quadraticCurveTo(cx + 30, cy + 2, cx + 27 + Math.sin(t * 1.7) * 8, cy + 24); ctx.stroke();
   ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(cx, cy - 13, 13, 16, 0, 0, 7); ctx.fill();
   disc(cx - 2, cy - 33, 10, col);
   [-1, 1].forEach(m => { ctx.beginPath(); ctx.moveTo(cx - 2 + m * 10, cy - 35); ctx.lineTo(cx - 2 + m * 8, cy - 49); ctx.lineTo(cx - 2 + m * 2, cy - 42); ctx.fill(); });
+  if (l) return;
+  [-6, 2].forEach(a => disc(cx + a, cy - 34, 2, "#ffd479"));              /* night: shining eyes and fireflies */
+  for (let i = 0; i < 12; i++) {
+    const x = ((i * .61803) % 1) * W + Math.sin(t * .5 + i) * 26, y = top - 30 - (i * 29 % 90) + Math.cos(t * .7 + i * 2) * 14;
+    ctx.globalAlpha = .55 + .45 * Math.sin(t * 2 + i * 3); halo(x, y, 10, "255,224,130"); disc(x, y, 1.8, "#ffe9a8");
+  }
+  ctx.globalAlpha = 1;
 };
 
 const drawSky = t => {
@@ -362,7 +370,7 @@ const drawSky = t => {
     });
   }
   const base = $("home").offsetHeight - s;                              /* stays with the first screen */
-  if (l && base > 0) city(t, base, small);
+  if (base > 0) city(t, base, small);
   const n = Math.floor(t / 7), k = (t % 7) / .9;                        /* night: one shooting star every 7 seconds */
   if (!l && k < 1 && !calm) {
     const x = W * (.35 + (n * .37 % .6)) - k * 340, y = H * (.05 + (n * .23 % .3)) + k * 150;
