@@ -69,10 +69,11 @@ h3{font-size:21px;line-height:1.3;font-weight:700}
 .box ul{padding-left:20px;margin-top:8px;display:grid;gap:6px}
 #panel{min-height:480px}
 
-.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
-.cert{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:30px 22px;transition:transform .25s,border-color .25s}
+.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.cert{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:16px 12px;font-size:13px;transition:transform .25s,border-color .25s}
 .cert:hover{transform:scale(1.03);border-color:var(--hi)}
-.medal{position:relative;width:168px;height:168px;margin-bottom:10px;filter:drop-shadow(0 12px 22px rgb(124 58 237/.35))}
+.cert h3{font-size:15px}
+.medal{position:relative;width:76px;height:76px;margin-bottom:6px;filter:drop-shadow(0 12px 22px rgb(124 58 237/.35))}
 .medal svg{width:100%;height:100%;display:block}
 .medal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cert a{display:inline-flex;align-items:center;min-height:44px;color:var(--hi);font-weight:700}
@@ -93,7 +94,8 @@ h3{font-size:21px;line-height:1.3;font-weight:700}
 [data-theme=dark] .moon,[data-theme=light] .sun{display:none}
 
 @media(max-width:700px){
-  .certs,.cols{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dock{gap:4px;height:54px;padding:6px}.dock a,.dock button{width:40px;height:40px}
   #home{justify-content:flex-start;padding-top:64px}
 }
@@ -158,7 +160,7 @@ h1{font-size:clamp(25px,6.4vw,72px)}h1 b{font-weight:900}
 </div></section>
 
 <section id="certifications"><div class="mid">
-  <h2>Certifications &amp; Credentials</h2>
+  <h2>Certification</h2>
   <div class="certs" id="certs"></div>
   <div class="cols">
     <div class="box"><h3>B.E. Electronics &amp; Communication</h3><p>Atria Institute of Technology, 2021 – 2025</p></div>
